@@ -1,0 +1,66 @@
+{
+  "name": "meeting-assistant",
+  "version": "1.2.0",
+  "description": "Consent-based meeting transcription and suggested answers (Windows, Electron)",
+  "author": "Meeting Assistant",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.cjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "start": "electron .",
+    "dev": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win --x64"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  },
+  "build": {
+    "appId": "local.meeting.assistant",
+    "productName": "Saanvi-AI",
+    "directories": {
+      "output": "release"
+    },
+    "extraResources": [
+      {
+        "from": "interview-context.json",
+        "to": "interview-context.json"
+      }
+    ],
+    "files": [
+      "dist/**/*",
+      "main.cjs",
+      "preload.cjs",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "saanviAI.${ext}"
+    }
+  }
+}

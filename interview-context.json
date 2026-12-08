@@ -1,0 +1,73 @@
+{
+  "role": "Senior Full Stack Developer",
+  "technologies": "React.js, React Native, Vue.js, Angular, Stencil.js, JavaScript ES6+, TypeScript, Java, Spring Boot, Node.js, NestJS, Firebase Functions, AWS Lambda, AWS AppSync, AWS S3, AWS DynamoDB, GraphQL, Apollo Server, REST APIs, microservices, MongoDB, PostgreSQL, MySQL, Android Java/Kotlin, iOS Swift/Objective-C, Ionic, Cordova, PhoneGap, Jest, CI/CD, Git, GitHub, Bitbucket, SourceTree, Alexa Skills, Amazon Lex, Teradata, Katalon Studio",
+  "resume": {
+    "professionalSummary": "Senior Full Stack Developer with over 10 years of experience designing and delivering enterprise web, mobile, and cloud-native applications. Strong experience with React, React Native, Vue, Stencil, Angular, Java, Node.js, REST APIs, microservices, AWS, and CI/CD. Experienced in secure mobile features and encryption/decryption best practices, Alexa Skills, chatbots, reusable UI components, and leading cross-functional teams.",
+    "technicalSkills": {
+      "uiAndMobile": "React.js, React Native, Vue.js, Angular, Stencil.js, JavaScript ES6+, TypeScript, React Context, hooks, lifecycle methods, Ionic, Cordova, PhoneGap, Android Java/Kotlin, iOS Swift/Objective-C",
+      "backendAndApis": "Java, Spring Boot, Node.js, NestJS, Firebase Functions, AWS Lambda, GraphQL, Apollo Server, REST APIs, microservices",
+      "cloudAndData": "AWS Lambda, AppSync, S3, DynamoDB, MongoDB, PostgreSQL, MySQL, Teradata",
+      "developmentTools": "Android Studio, Xcode, Visual Studio Code, SourceTree, Git, GitHub, Bitbucket, Jira",
+      "testingAndDelivery": "Jest, unit testing, integration testing, Katalon Studio, CI/CD, Agile Scrum, sprint planning, DevOps collaboration",
+      "aiAndConversational": "Generative AI, LLMs, prompt engineering, AI/LLM API integration, conversational AI, chatbots, GitHub Copilot, ChatGPT"
+    },
+    "experience": [
+      {
+        "title": "Senior Full Stack Developer",
+        "company": "Abjayon Pvt. Ltd.",
+        "period": "January 2020 to December 2025",
+        "location": "Hyderabad, India",
+        "highlights": [
+          "Developed and maintained web and mobile applications with React and React Native for Android and iOS.",
+          "Built cloud-native applications using AWS Lambda, AppSync, DynamoDB, S3, Java, Spring Boot, and microservices.",
+          "Worked on Thermo Fisher Scientific tools using Vue.js and Stencil.js to create reusable web components.",
+          "Contributed to architecture discussions, code reviews, UI/UX improvements, reusable components, and mentoring junior developers."
+        ]
+      },
+      {
+        "title": "Associate Consultant",
+        "company": "Graylogic Technologies Pvt. Ltd.",
+        "period": "November 2015 to December 2019",
+        "location": "Hyderabad, India",
+        "highlights": [
+          "Built hybrid Android and iOS applications with Ionic, Cordova, and PhoneGap, and web applications with Angular.",
+          "As an outsourced developer for Johnson & Johnson, built Alexa Skills and Amazon Lex chatbots integrated with AWS Lambda, S3, and Teradata.",
+          "Introduced Katalon Studio for UI test automation and led a UI Excellence Team focused on reusable components and performance."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "TLM (Transformer Load Monitoring System)",
+        "duration": "24 months",
+        "technologies": "React, React Native, Vue.js, Stencil.js, Java",
+        "description": "A smart-grid monitoring system for Saudi Arabia that combines GIS and smart-meter data to monitor transformers in real time and help identify overloading or underloading."
+      },
+      {
+        "name": "ImpresaCX",
+        "duration": "20 months",
+        "technologies": "React.js, React Native, Java",
+        "description": "A customer engagement application for Qatar Cool. Customers can manage connections, pay bills, view bills and consumption, and raise support tickets."
+      },
+      {
+        "name": "Medsleuth Medication Breeze",
+        "duration": "24 months",
+        "technologies": "React.js, React Native, Node.js, AWS Lambda, AppSync, GraphQL, S3",
+        "description": "A medication and allergy survey application. Developed the React frontend and Node.js Lambda functions, and built AppSync GraphQL APIs to process and store survey data securely in S3."
+      },
+      {
+        "name": "TNG Method Editor - Thermo Fisher",
+        "duration": "15 months",
+        "technologies": "React, Stencil.js, Vue.js, React Native, Node.js, Java",
+        "description": "A scientific application for configuring scans and filters for mass-spectrometry sample analysis. Developed the application, reusable Stencil web components using Shadow DOM, and Node.js services for instrument communication and data handling."
+      },
+      {
+        "name": "ADSS",
+        "duration": "6 months",
+        "technologies": "React, Node.js",
+        "description": "A Qatar Cool customer portal for managing connections, payments, bills, consumption details, and support tickets."
+      }
+    ],
+    "workPreferences": "Open to remote, hybrid, on-site, relocation, and travel; available to join immediately."
+  }
+}
