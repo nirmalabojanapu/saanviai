@@ -4,7 +4,7 @@ contextBridge.exposeInMainWorld('assistant', {
   startTranscription: () => ipcRenderer.invoke('startTranscription'),
   sendAudioChunk: (chunk) => ipcRenderer.send('audio-chunk', chunk),
   stopTranscription: () => ipcRenderer.invoke('stopTranscription'),
-  respondToTranscript: (transcript, requestId, mode) => ipcRenderer.invoke('respondToTranscript', transcript, requestId, mode),
+  respondToTranscript: (transcript, requestId) => ipcRenderer.invoke('respondToTranscript', transcript, requestId),
   onAnswerDelta: (callback) => {
     const listener = (_event, update) => callback(update);
     ipcRenderer.on('answer-delta', listener);
@@ -25,8 +25,6 @@ contextBridge.exposeInMainWorld('assistant', {
     ipcRenderer.on('transcription-error', listener);
     return () => ipcRenderer.removeListener('transcription-error', listener);
   },
-  analyzeScreen: (image, mime) => ipcRenderer.invoke('analyzeScreen', image, mime),
   cancel: () => ipcRenderer.invoke('cancel'),
-  setOpacity: (v) => ipcRenderer.invoke('opacity', v),
   close: () => ipcRenderer.invoke('close')
 });

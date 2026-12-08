@@ -1,15 +1,14 @@
 # Saanvi-AI (Windows, Electron)
 
-Streams meeting audio you are authorised to process to Deepgram for live transcription, and uses Claude to suggest answers and analyze visible screen questions.
+Streams meeting audio you are authorised to process to Deepgram for live transcription, and uses Claude to suggest concise interview answers from spoken questions.
 
 ## Requirements
 Windows 10/11 (x64), Node.js 22+, a Deepgram API key, and an Anthropic API key.
 
 ## Run from source
-Set `DEEPGRAM_API_KEY` and `ANTHROPIC_API_KEY` in the environment before running the app; do not put keys in source code or commit them. In PowerShell:
+Replace the `DEEPGRAM_API_KEY` and `ANTHROPIC_API_KEY` placeholders near the top of `main.cjs` with your own keys before running the app.
 
-    $env:DEEPGRAM_API_KEY = 'your-deepgram-api-key'
-    $env:ANTHROPIC_API_KEY = 'your-anthropic-api-key'
+**Keep this change local.** `main.cjs` is tracked by Git; do not commit or push it after adding real keys. Use newly rotated keys, and never paste keys into chat.
 
 Then run:
 
@@ -27,30 +26,24 @@ Recent interview questions and answers are kept in memory (up to eight turns) ac
 On Windows: `npm run dist` (creates `release/saanviAI.exe`).
 Without a Windows machine: push the project to GitHub and run the "Build Windows installer" workflow (`.github/workflows/build.yml`); download the installer from the run's artifacts.
 
-## How it works (1.2)
-1. After launch, press **1** while the app window is focused (or click Start listening). The app requests system-audio and microphone access and starts listening. Use it only after all participants have agreed to audio processing.
-2. Press **2** (or click Provide answer) to stop listening and process all captured participant speech into one suggested answer. No answer is generated from speech until you press **2**.
-3. While listening, press **3** or click **Monitor screen (3)** to start continuous screen analysis and receive suggested answers from visible questions. Press **3** again or click **Stop screen (3)** to stop screen analysis; speech listening continues.
-4. Click **Cancel** to stop streaming and discard captured speech without requesting an answer.
-5. Press **6** to capture and read the current screen question, then generate code, while screen monitoring. Without screen monitoring, **6** stops listening and generates code from the captured speech.
+## How it works
+1. Click **Start** to capture computer audio and microphone audio. Remote participants are heard through computer audio; nearby voices are heard through the microphone.
+2. Spoken questions are transcribed continuously and answered automatically as each utterance is finalized. Answers appear while listening continues, so follow-up questions use the recent conversation.
+3. Click **Stop** to end capture and finish processing any remaining speech and answers.
 
-The assistant window stays visible and always on top, but its icon is hidden from the Windows taskbar.
+Start only after all participants have agreed to audio processing.
 
-Answers use simple, everyday English and are limited to three or four short lines by default. They start with the direct answer, then give only the most useful details. For screen-based programming implementation questions, a complete minimal code example comes first and may exceed the usual length limit. Important technical keywords are bolded, and project experience is never invented.
+The assistant window stays visible and always on top, but its icon is hidden from the Windows taskbar. There are no keyboard shortcuts or screen-question controls.
 
-Code responses requested with **6** include the program first, then a short explanation and time/space complexity. These sections may exceed the usual answer length limit.
+Answers use simple, everyday English and are limited to three or four short lines by default. They start with the direct answer, then give only the most useful details. A complete code example may exceed the usual length limit when an implementation is requested. Important technical keywords are bolded, and project experience is never invented.
 
-System and microphone audio are streamed to Deepgram while listening, and microphone access is required. The display stream is active for system-audio capture, but screen frames are analyzed and sent to Anthropic only while screen monitoring is enabled. Audio and screen captures are held in memory only; nothing is written to disk. Screen changes may include private information, so close sensitive content before enabling screen monitoring.
+When a spoken question asks for an implementation or program, the answer includes usable code, a short explanation, and time/space complexity.
 
-## Earlier changes (1.1)
-- Screen frames are sampled locally; only changed frames are sent to Claude. System and microphone audio are mixed before streaming.
-- Stop/Cancel aborts in-flight requests; errors return as results instead of IPC exceptions.
-- Stricter model/key/payload validation; navigation, permissions and CSP locked down; single instance.
-- Resizable window, native opacity, and a visible "Listening" indicator.
+System and microphone audio are mixed and streamed to Deepgram while listening. The display-capture stream is used for computer audio; its video track is stopped immediately, and screen frames are not analyzed or sent to Anthropic. Audio and transcripts are held in memory only; nothing is written to disk.
 
 ## Behaviour and limits
 - Electron media and display-capture permissions are granted by the app. Windows microphone privacy settings may need to allow desktop apps to access the microphone.
-- System playback is captured through the display stream (Electron cannot capture a single app), so pause other audio.
-- Charges and the data policies of Deepgram and Anthropic apply to the audio, text, configured resume, and screen images sent to their services. API keys are stored in `main.cjs`, not entered in the window. Keep this source private; do not distribute a build containing your personal keys.
+- System playback is captured through the display stream (Electron cannot capture a single app), so pause unrelated audio.
+- Charges and the data policies of Deepgram and Anthropic apply to the audio, transcripts, and configured resume sent to their services. Set API keys in the environment; they are not stored in `main.cjs`.
 - The overlay enables Electron's content protection to request exclusion from screen capture. Support depends on Windows and the screen-sharing app; some capture methods may still show it, so verify before sharing. This is not a privacy guarantee. Use only where all participants have agreed.
 - Not run against live Deepgram or Claude APIs in the environment where it was written. Test with a consenting participant first.
