@@ -1,9 +1,10 @@
-# Saanvi-AI (Windows, Electron)
+# Saanvi-AI (Windows, Electron and Android)
 
 Streams meeting audio you are authorised to process to Deepgram for live transcription, and uses Claude to suggest concise interview answers from spoken questions.
 
 ## Requirements
-Windows 10/11 (x64), Node.js 22+, a Deepgram API key, and an Anthropic API key.
+For Windows: Windows 10/11 (x64), Node.js 22+, a Deepgram API key, and an Anthropic API key.
+For Android builds: Node.js 22+, JDK 21, Android SDK platform 36, and Android build-tools 35+.
 
 ## Run from source
 Replace the `DEEPGRAM_API_KEY` and `ANTHROPIC_API_KEY` placeholders near the top of `main.cjs` with your own keys before running the app.
@@ -25,6 +26,13 @@ Recent interview questions and answers are kept in memory (up to eight turns) ac
 ## Build the installer
 On Windows: `npm run dist` (creates `release/saanviAI.exe`).
 Without a Windows machine: push the project to GitHub and run the "Build Windows installer" workflow (`.github/workflows/build.yml`); download the installer from the run's artifacts.
+
+## Build the Android APK
+Run `npm install` once, then `npm run android:apk`. The build script reads the `DEEPGRAM_API_KEY` and `ANTHROPIC_API_KEY` constants from `main.cjs` and injects them into the Android build. It uses `ANDROID_HOME`/`ANDROID_SDK_ROOT` or the default Windows SDK folder and locates JDK 21. The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. No key-entry screen is shown in the app.
+
+**The APK contains the API keys and they can be extracted.** Keep the APK private and never commit or share it. For a distributable app, put API calls behind a secured backend instead.
+
+The Android build uses the phone microphone only. It does not record internal audio from Teams, Zoom, or other apps. Remote voices are audible to transcription only if the phone microphone can hear them; Android or the meeting app may restrict microphone access during a call. Keep the assistant in the foreground (or use split-screen if supported). Obtain participant consent before recording or processing audio.
 
 ## How it works
 1. Click **Start** to capture computer audio and microphone audio. Remote participants are heard through computer audio; nearby voices are heard through the microphone.

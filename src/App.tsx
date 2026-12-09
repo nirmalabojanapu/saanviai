@@ -26,7 +26,12 @@ const formatAnswer = (answer: string) =>
 
 export function App() {
   const [phase, setPhase] = useState<Phase>('idle');
-  const [status, setStatus] = useState('Start listening to hear meeting audio and microphone voices');
+  const [status, setStatus] = useState(
+    __ANDROID_BUILD__
+      ? 'Start with the phone microphone; get everyone’s consent first'
+      : 'Start listening to hear meeting audio and microphone voices'
+  );
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [elapsed, setElapsed] = useState(0);
   const [waveform, setWaveform] = useState<number[]>([]);
   const [items, setItems] = useState<Item[]>([]);
@@ -53,7 +58,12 @@ export function App() {
     transcriptionListeners.current = [];
   }
 
-  function abortAll(message: string) {
+  function reportError(message: string) {
+    setStatus(message);
+    setErrorMessage(message);
+  }
+
+  function abortAll(message: string, isError = false) {
     runId.current++;
     starting.current = false;
     teardown();
@@ -63,6 +73,7 @@ export function App() {
     void window.assistant.cancel();
     setPhase('idle');
     setStatus(message);
+    setErrorMessage(isError ? message : null);
   }
 
   useEffect(() => {
@@ -129,7 +140,7 @@ export function App() {
           });
         }),
         window.assistant.onTranscriptionError((error) => {
-          if (runId.current === run) setStatus(`Transcription failed: ${error}`);
+          if (runId.current === run) reportError(`Transcription failed: ${error}`);
         })
       ];
       audio.onEnded(() => {
@@ -143,17 +154,22 @@ export function App() {
       if (!started.ok) throw new Error(started.error);
       removePcmListener.current = audio.onPcm((chunk) => window.assistant.sendAudioChunk(chunk));
       starting.current = false;
-      setStatus('Listening to meeting audio and microphone… answers appear automatically');
+      setStatus(
+        __ANDROID_BUILD__
+          ? 'Listening through phone microphone… answers appear automatically'
+          : 'Listening to meeting audio and microphone… answers appear automatically'
+      );
     } catch (e) {
       if (runId.current === run) {
         starting.current = false;
-        abortAll(errText(e));
+        abortAll(errText(e), true);
       }
     }
   }
 
   function start() {
     if (phase !== 'idle' || starting.current) return;
+    setErrorMessage(null);
     starting.current = true;
     void beginListening();
   }
@@ -178,7 +194,7 @@ export function App() {
             if (pending.itemAdded) {
               setItems((old) => old.map((item) => item.id === requestId ? { ...item, error: message } : item));
             }
-            setStatus(`Answer generation failed: ${message}`);
+            reportError(`Answer generation failed: ${message}`);
           }
           return;
         }
@@ -188,7 +204,8 @@ export function App() {
           if (pending.itemAdded) {
             setItems((old) => old.map((item) => item.id === requestId ? { ...item, error: response.error } : item));
           }
-          setStatus(response.cancelled ? 'Response cancelled' : `Answer failed: ${response.error}`);
+          if (response.cancelled) setStatus('Response cancelled');
+          else reportError(`Answer failed: ${response.error}`);
           return;
         }
         if (!response.question.trim()) {
@@ -211,7 +228,7 @@ export function App() {
       })
       .catch((error: unknown) => {
         if (runId.current === run) {
-          setStatus(`Answer generation failed: ${errText(error)}`);
+          reportError(`Answer generation failed: ${errText(error)}`);
         }
       });
   }
@@ -248,12 +265,29 @@ export function App() {
         teardown();
         removeTranscriptionListeners();
         setPhase('idle');
-        setStatus(errText(error));
+        reportError(errText(error));
       }
     }
   }
 
   const busy = phase !== 'idle';
+  const controls = (
+    <div className="header-controls">
+      <div className="header-actions">
+        <button disabled={busy} onClick={start}>Start</button>
+        <button disabled={phase !== 'listening' || starting.current} onClick={() => void finish(runId.current)}>Stop</button>
+        <button
+          aria-label="Close"
+          onClick={() => {
+            abortAll('Stopped');
+            void window.assistant.close();
+          }}
+        >
+          ×
+        </button>
+      </div>
+    </div>
+  );
 
   return (
     <main>
@@ -263,22 +297,9 @@ export function App() {
           {phase === 'processing' && <div className="rec">Processing…</div>}
           <p role="status" className="header-status">{status}</p>
         </div>
-        <div className="header-controls">
-          <div className="header-actions">
-            <button disabled={busy} onClick={start}>Start</button>
-            <button disabled={phase !== 'listening' || starting.current} onClick={() => void finish(runId.current)}>Stop</button>
-            <button
-              aria-label="Close"
-              onClick={() => {
-                abortAll('Stopped');
-                void window.assistant.close();
-              }}
-            >
-              ×
-            </button>
-          </div>
-        </div>
+        {!__ANDROID_BUILD__ && controls}
       </header>
+      {__ANDROID_BUILD__ && <div className="android-controls">{controls}</div>}
       <section>
         <div className="results" aria-live="polite">
           {items.map((it) => (
@@ -306,6 +327,16 @@ export function App() {
           </div>
         )}
       </section>
+      {errorMessage && (
+        <div className="error-overlay" role="alertdialog" aria-modal="true" aria-labelledby="error-title">
+          <div className="error-card">
+            <div className="error-icon" aria-hidden="true">!</div>
+            <h2 id="error-title">Something went wrong</h2>
+            <p>{errorMessage}</p>
+            <button onClick={() => setErrorMessage(null)}>Dismiss</button>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

@@ -18,3 +18,15 @@ article{background:#263448;border-radius:8px;padding:12px;margin-top:12px;line-h
 .a{margin-top:8px;color:#86efac}
 .err{margin-top:8px;color:#fca5a5}
 small{color:#c3cddd}
+.android-app header{display:block}
+.android-controls{position:relative;z-index:1;display:flex;padding:8px 18px 0}
+.android-controls .header-controls,.android-controls .header-actions{width:100%}
+.android-controls .header-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.android-controls button{min-height:48px;font-size:15px;cursor:pointer;touch-action:manipulation}
+.android-app .header-actions button[aria-label="Close"]{display:none}
+.error-overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:rgba(5,10,20,.72)}
+.error-card{width:100%;max-width:440px;max-height:80vh;overflow:auto;padding:24px;border:1px solid #536075;border-radius:14px;background:#1b2635;box-shadow:0 18px 48px rgba(0,0,0,.45);text-align:center}
+.error-icon{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 12px;border-radius:50%;background:#7f1d1d;color:#fecaca;font-size:24px;font-weight:700}
+.error-card h2{margin:0 0 10px;font-size:19px}
+.error-card p{margin:0 0 20px;color:#d4dbea;line-height:1.5;overflow-wrap:anywhere}
+.error-card button{min-width:120px;min-height:44px;background:#a43d4d;cursor:pointer;touch-action:manipulation}

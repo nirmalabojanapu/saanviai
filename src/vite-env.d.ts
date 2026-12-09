@@ -1,4 +1,7 @@
 /// <reference types="vite/client" />
+declare const __ANDROID_BUILD__: boolean;
+declare const __ANDROID_DEEPGRAM_API_KEY__: string;
+declare const __ANDROID_ANTHROPIC_API_KEY__: string;
 type Result<T> = ({ ok: true } & T) | { ok: false; cancelled?: boolean; error: string };
 interface Window {
   assistant: {

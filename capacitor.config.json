@@ -1,0 +1,8 @@
+{
+  "appId": "local.meeting.assistant",
+  "appName": "Saanvi-AI",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}
